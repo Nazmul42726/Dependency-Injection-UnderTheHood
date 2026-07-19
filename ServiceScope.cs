@@ -1,16 +1,20 @@
 namespace CustomDI;
 
-public class ServiceScope : IDisposable
+public interface IServiceScope : IDisposable
 {
-    private readonly ServiceResolver _resolver;
+    ServiceProvider ServiceProvider {get; }
+}
+public class ServiceScope : IServiceScope
+{
+    public ServiceProvider _serviceProvider;
+    public ServiceProvider ServiceProvider => _serviceProvider;
 
-    public ServiceScope(IReadOnlyList<ServiceDescriptor> serviceDescriptors, Dictionary<Type, object> singletonInstances)
+    public ServiceScope(ServiceProvider serviceProvider)
     {
-        _resolver = new ServiceResolver(serviceDescriptors, singletonInstances, new Dictionary<Type, object>());
+        _serviceProvider = serviceProvider;
     }
-
-    public T GetRequiredService<T>() => _resolver.GetRequiredService<T>();
-    public object GetService(Type serviceType) => _resolver.GetService(serviceType);
-
-    public void Dispose(){}
+    public void Dispose()
+    {
+        _serviceProvider.DisposeScopedInstance();
+    }
 }

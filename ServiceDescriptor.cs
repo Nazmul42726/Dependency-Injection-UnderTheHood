@@ -18,4 +18,7 @@ public class ServiceDescriptor
         ImplementationType = implementationType;
         Lifetime = lifetime;
     }
+
+    public object? SingletonInstance {get; set;}
+    public object SingletonLock {get; set;} = new();
 }

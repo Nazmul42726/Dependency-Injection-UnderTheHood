@@ -21,13 +21,13 @@ serviceProvider = services.BuildServiceProvider();
 Console.WriteLine("Scoped: ");
 using(var scope1 = serviceProvider.CreateScope())
 {
-    scope1.GetRequiredService<IRandomService>().OnAction();
-    scope1.GetRequiredService<IRandomService>().OnAction();
+    scope1.ServiceProvider.GetRequiredService<IRandomService>().OnAction();
+    scope1.ServiceProvider.GetRequiredService<IRandomService>().OnAction();
 }
 using (var scope2 = serviceProvider.CreateScope())
 {
-    scope2.GetRequiredService<IRandomService>().OnAction();
-    scope2.GetRequiredService<IRandomService>().OnAction();
+    scope2.ServiceProvider.GetRequiredService<IRandomService>().OnAction();
+    scope2.ServiceProvider.GetRequiredService<IRandomService>().OnAction();
 }
 
 //singleton
